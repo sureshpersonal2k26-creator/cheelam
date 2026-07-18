@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Chellam J</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #241533;
+    --night2: #341f47;
+    --gold: #f4c95d;
+    --pink: #ff6b9d;
+    --sky: #6bcfff;
+    --yellow: #ffd166;
+    --lav: #a78bfa;
+    --cream: #fdf6ec;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    height:100%;
+    background: radial-gradient(ellipse at top, var(--night2), var(--night) 70%);
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    color:var(--cream);
+  }
+  #stars{position:fixed;inset:0;z-index:0;}
+  .star{position:absolute;width:2px;height:2px;background:var(--cream);border-radius:50%;opacity:.5;animation:twinkle 3s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.8;}}
+
+  #scene{position:relative;width:100%;height:100%;z-index:1;}
+
+  /* ---- Intro ---- */
+  #intro{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:18px;
+    transition:opacity .6s ease;
+  }
+  #intro h1{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:clamp(28px,6vw,52px);
+    color:var(--gold);
+    text-shadow:0 0 25px rgba(244,201,93,.4);
+  }
+  #intro p{
+    font-size:clamp(14px,2.5vw,18px);
+    color:var(--cream);
+    opacity:.85;
+    max-width:480px;
+    line-height:1.6;
+  }
+  #hint{
+    font-size:13px;
+    letter-spacing:.5px;
+    color:var(--sky);
+    animation:bob 1.6s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+  /* ---- Balloons ---- */
+  #balloonField{
+    position:absolute;inset:0;
+    display:flex;align-items:flex-end;justify-content:center;
+    gap:clamp(6px,2vw,22px);
+    padding-bottom:8vh;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .6s ease;
+  }
+  #balloonField.show{opacity:1;pointer-events:auto;}
+
+  .balloon-wrap{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;
+    cursor:pointer;
+    animation:float 4.5s ease-in-out infinite;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .balloon-wrap:nth-child(odd){animation-duration:5.2s;}
+  .balloon-wrap:nth-child(3n){animation-duration:4s;animation-delay:.4s;}
+
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-22px) rotate(2deg);}
+  }
+
+  .balloon{
+    width:clamp(46px,9vw,78px);
+    height:clamp(58px,11vw,96px);
+    border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+    position:relative;
+    box-shadow:inset -10px -10px 20px rgba(0,0,0,.18), inset 8px 8px 16px rgba(255,255,255,.25);
+    transition:transform .15s ease;
+  }
+  .balloon::after{
+    content:'';
+    position:absolute;
+    bottom:-10px;left:50%;
+    transform:translateX(-50%);
+    width:0;height:0;
+    border-left:6px solid transparent;
+    border-right:6px solid transparent;
+    border-top:10px solid inherit;
+  }
+  .balloon-wrap .string{
+    width:1px;height:14vh;
+    max-height:130px;
+    background:rgba(253,246,236,.35);
+  }
+  .balloon-letter{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:clamp(18px,3.4vw,30px);
+    color:rgba(36,21,51,.75);
+  }
+  .balloon-wrap:active .balloon{transform:scale(0.9);}
+  .balloon-wrap.popped{pointer-events:none;}
+
+  .c1{background:var(--pink);}
+  .c2{background:var(--sky);}
+  .c3{background:var(--yellow);}
+  .c4{background:var(--lav);}
+  .c5{background:#7ee0a8;}
+
+  /* ---- Finale ---- */
+  #finale{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:22px;
+    opacity:0;pointer-events:none;
+    transition:opacity .8s ease;
+    padding:20px;
+  }
+  #finale.show{opacity:1;pointer-events:auto;}
+
+  #finale h2{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:clamp(26px,5.5vw,46px);
+    color:var(--gold);
+  }
+  #finale .name{
+    color:var(--pink);
+  }
+  #finale p{
+    max-width:520px;
+    font-size:clamp(14px,2.3vw,17px);
+    line-height:1.8;
+    color:var(--cream);
+    opacity:.9;
+  }
+
+  /* Cake */
+  #cake{
+    position:relative;
+    width:150px;
+    margin-top:6px;
+    cursor:pointer;
+  }
+  .plate{
+    width:170px;height:14px;
+    background:linear-gradient(var(--gold),#d9a83f);
+    border-radius:50%;
+    margin-left:-10px;
+  }
+  .tier{
+    width:150px;height:44px;
+    background:linear-gradient(#fff0f5,#ffd6e6);
+    border:2px solid #ffb8d6;
+    border-radius:8px;
+    margin-top:-4px;
+    position:relative;
+  }
+  .tier.top{
+    width:100px;height:38px;
+    margin-left:25px;
+    background:linear-gradient(#fff9e6,#ffe9b3);
+    border-color:#f4c95d;
+  }
+  .drip{
+    position:absolute;top:-4px;left:0;right:0;
+    height:8px;
+    background:repeating-radial-gradient(circle at 8px 0, #ff9dc0 0 4px, transparent 5px);
+  }
+  .candle{
+    position:absolute;
+    top:-30px;
+    width:5px;height:26px;
+    background:linear-gradient(var(--sky),var(--lav));
+    border-radius:2px;
+  }
+  .candle .flame{
+    position:absolute;
+    top:-14px;left:50%;
+    transform:translateX(-50%);
+    width:8px;height:14px;
+    background:radial-gradient(circle at 50% 30%, #fff6c8, var(--gold) 60%, #f08a3c);
+    border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .candle.out .flame{opacity:0;transform:translateX(-50%) scale(.2);}
+
+  #cakeHint{
+    font-size:12px;
+    color:var(--sky);
+    opacity:.8;
+  }
+
+  /* Confetti */
+  .confetti{
+    position:fixed;
+    top:-10px;
+    width:8px;height:14px;
+    z-index:5;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(540deg); opacity:.9; }
+  }
+
+  /* Pop burst */
+  .burst{
+    position:fixed;
+    width:6px;height:6px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:4;
+    animation:burstOut .6s ease-out forwards;
+  }
+  @keyframes burstOut{
+    to{ transform: translate(var(--dx), var(--dy)) scale(0); opacity:0; }
+  }
+
+  footer{
+    position:absolute;
+    bottom:10px;left:0;right:0;
+    text-align:center;
+    font-size:11px;
+    color:rgba(253,246,236,.4);
+    z-index:2;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .balloon-wrap{animation:none;}
+    #hint{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div id="scene">
+
+  <div id="intro">
+    <h1>A little sky, just for you</h1>
+    <p>Chellam J, someone filled the sky above with balloons.<br>Pop each one to find out why.</p>
+    <div id="hint">tap to begin ↓</div>
+  </div>
+
+  <div id="balloonField"></div>
+
+  <div id="finale">
+    <h2>Happy Birthday, <span class="name">Chellam J</span> 🎉</h2>
+    <p>May this year bring you the kind of days you look forward to waking up for —
+       easy laughter, good people around you, and everything you've been quietly hoping for.
+       Here's to you.</p>
+    <div id="cake">
+      <div class="tier top">
+        <div class="drip"></div>
+        <div class="candle" style="left:44px;"><div class="flame"></div></div>
+      </div>
+      <div class="tier">
+        <div class="drip"></div>
+        <div class="candle" style="left:20px;"><div class="flame"></div></div>
+        <div class="candle" style="left:60px;"><div class="flame"></div></div>
+        <div class="candle" style="left:100px;"><div class="flame"></div></div>
+      </div>
+      <div class="plate"></div>
+    </div>
+    <div id="cakeHint">tap the candles to make a wish</div>
+  </div>
+
+</div>
+
+<footer>made with care, for your day 🎈</footer>
+
+<script>
+// stars
+const starsEl = document.getElementById('stars');
+for(let i=0;i<60;i++){
+  const s = document.createElement('div');
+  s.className='star';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  s.style.animationDelay = (Math.random()*3)+'s';
+  starsEl.appendChild(s);
+}
+
+// message spelled across balloons
+const message = "HB CHELLAM J".split("");
+const colors = ['c1','c2','c3','c4','c5'];
+const field = document.getElementById('balloonField');
+const letters = message.filter(ch => ch !== " ");
+
+letters.forEach((letter, i)=>{
+  const wrap = document.createElement('div');
+  wrap.className = 'balloon-wrap';
+  wrap.style.animationDelay = (i*0.15)+'s';
+
+  const balloon = document.createElement('div');
+  balloon.className = 'balloon ' + colors[i % colors.length];
+
+  const letterEl = document.createElement('div');
+  letterEl.className = 'balloon-letter';
+  letterEl.textContent = letter;
+  balloon.appendChild(letterEl);
+
+  const string = document.createElement('div');
+  string.className = 'string';
+
+  wrap.appendChild(balloon);
+  wrap.appendChild(string);
+  field.appendChild(wrap);
+
+  wrap.addEventListener('click', ()=> popBalloon(wrap, balloon));
+});
+
+let popped = 0;
+function popBalloon(wrap, balloon){
+  if(wrap.classList.contains('popped')) return;
+  wrap.classList.add('popped');
+  popped++;
+
+  const rect = balloon.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  const color = getComputedStyle(balloon).backgroundColor;
+
+  for(let i=0;i<14;i++){
+    const p = document.createElement('div');
+    p.className='burst';
+    const angle = (Math.PI*2)*(i/14);
+    const dist = 40 + Math.random()*30;
+    p.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+    p.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+    p.style.left = cx+'px';
+    p.style.top = cy+'px';
+    p.style.background = color;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 650);
+  }
+
+  balloon.style.transition = 'transform .12s ease, opacity .12s ease';
+  balloon.style.transform = 'scale(1.3)';
+  balloon.style.opacity = '0';
+
+  if(popped === letters.length){
+    setTimeout(showFinale, 400);
+  }
+}
+
+function showFinale(){
+  document.getElementById('balloonField').classList.remove('show');
+  document.getElementById('finale').classList.add('show');
+  launchConfetti(60);
+}
+
+function launchConfetti(count){
+  const confColors = ['#ff6b9d','#6bcfff','#ffd166','#a78bfa','#7ee0a8','#f4c95d'];
+  for(let i=0;i<count;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.style.left = Math.random()*100+'vw';
+    c.style.background = confColors[Math.floor(Math.random()*confColors.length)];
+    c.style.animationDuration = (2.5+Math.random()*2)+'s';
+    c.style.animationDelay = (Math.random()*0.8)+'s';
+    c.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 5500);
+  }
+}
+
+// begin flow
+document.getElementById('intro').addEventListener('click', ()=>{
+  document.getElementById('intro').style.opacity = '0';
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('balloonField').classList.add('show');
+  }, 500);
+});
+
+// candles / wish
+document.getElementById('cake').addEventListener('click', ()=>{
+  const candles = document.querySelectorAll('.candle');
+  let anyLit = false;
+  candles.forEach(c=>{ if(!c.classList.contains('out')) anyLit = true; });
+  if(anyLit){
+    candles.forEach(c=>c.classList.add('out'));
+    launchConfetti(40);
+  } else {
+    candles.forEach(c=>c.classList.remove('out'));
+  }
+});
+</script>
+
+</body>
+</html>
